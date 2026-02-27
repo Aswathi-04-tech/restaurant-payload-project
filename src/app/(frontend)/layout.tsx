@@ -1,9 +1,11 @@
 import React from 'react'
 import './styles.css'
 
+import { CartProvider } from './context/CartContext'
+
 export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+  description: 'A luxury restaurant experience powered by Payload.',
+  title: 'Luxury Dining | Exquisite Flavors',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
@@ -12,7 +14,9 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <main>{children}</main>
+        <CartProvider>
+          <main>{children}</main>
+        </CartProvider>
       </body>
     </html>
   )
