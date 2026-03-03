@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
 const features = [
   {
@@ -41,7 +40,7 @@ export default function FeaturesSection() {
             transition={{ delay: 0.3 }}
             className="text-gray-400 text-xl max-w-2xl mx-auto"
           >
-            We don't just serve food; we create memories that last a lifetime.
+            We don&apos;t just serve food; we create memories that last a lifetime.
           </motion.p>
         </div>
 

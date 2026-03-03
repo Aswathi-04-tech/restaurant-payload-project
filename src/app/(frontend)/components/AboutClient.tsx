@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Header from "./Header";
 import Footer from "./Footer";
 
-export default function AboutClient({ data }: any) {
+export default function AboutClient({ data }: { data: any }) {
   return (
     <main className="min-h-screen bg-neutral-950 text-white">
 <Header/>
@@ -69,6 +69,7 @@ export default function AboutClient({ data }: any) {
           <img
             src="/media/pexels-cristian-rojas-7613568.jpg"
             className="rounded-full w-64 h-64 object-cover mx-auto mb-8 shadow-xl"
+            alt="Chef"
           />
           <p className="text-gray-400">
             Our head chef brings over 20 years of experience in fine dining,

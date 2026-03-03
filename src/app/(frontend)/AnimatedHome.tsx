@@ -3,8 +3,9 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
+import type { Menu as MenuItem, Media } from "@/payload-types";
 
-export default function AnimatedHome({ menu, heroVideo }: any) {
+export default function AnimatedHome({ menu, heroVideo }: { menu: MenuItem[], heroVideo: Media }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -55,7 +56,7 @@ export default function AnimatedHome({ menu, heroVideo }: any) {
       {/* MENU */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
-          {menu.map((item: any, index: number) => (
+          {menu.map((item: MenuItem, index: number) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 80 }}
@@ -64,10 +65,11 @@ export default function AnimatedHome({ menu, heroVideo }: any) {
               viewport={{ once: true }}
               className="bg-white text-black rounded-3xl overflow-hidden"
             >
-              {item.image && (
+              {item.image && typeof item.image === "object" && (
                 <img
-                  src={item.image.url}
+                  src={item.image.url || ""}
                   className="w-full h-72 object-cover"
+                  alt={item.title}
                 />
               )}
               <div className="p-6">
@@ -88,6 +90,7 @@ export default function AnimatedHome({ menu, heroVideo }: any) {
           <img
             src="/media/shutterstock_1291051588-min-1.jpg"
             className="rounded-3xl"
+            alt="About"
           />
         </motion.div>
       </section>

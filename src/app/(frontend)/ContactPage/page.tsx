@@ -9,11 +9,11 @@ export default function ContactSection() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  async function handleSubmit(e: any) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
 
-    const formData = new FormData(e.target);
+    const formData = new FormData(e.currentTarget);
 
     const res = await fetch("/api/contact", {
       method: "POST",
@@ -32,7 +32,7 @@ export default function ContactSection() {
 
     if (res.ok) {
       setSuccess(true);
-      e.target.reset();
+      (e.target as HTMLFormElement).reset();
     }
   }
 

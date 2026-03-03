@@ -1,6 +1,6 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
-import type { Media } from "@/payload-types";
+import type { Media, Menu as MenuItem } from "@/payload-types";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Header from "./components/Header";
@@ -32,7 +32,7 @@ const signatureCategory = await payload.find({
 const signatureId = signatureCategory.docs[0]?.id;
 
 // 2️⃣ If category exists, get menu items from it
-let menu: any[] = [];
+let menu: MenuItem[] = [];
 
 if (signatureId) {
   const menuData = await payload.find({
@@ -61,41 +61,6 @@ if (signatureId) {
 
   const heroVideo = homepageData.docs[0]?.heroVideo as Media | null;
 
- const fadeUp = {
-    hidden: { opacity: 0, y: 60 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: "easeOut" },
-    },
-  };
-
-  const fadeLeft = {
-    hidden: { opacity: 0, x: -80 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.8 },
-    },
-  };
-
-  const fadeRight = {
-    hidden: { opacity: 0, x: 80 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.8 },
-    },
-  };
-
-  const zoomIn = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.6 },
-    },
-  };
   return (
     <main className="min-h-screen bg-neutral-950 text-white overflow-x-hidden scroll-smooth selection:bg-red-500 selection:text-white">
       <Header/>

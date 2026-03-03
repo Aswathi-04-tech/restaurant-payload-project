@@ -6,7 +6,9 @@ import Header from "./Header";
 import { useCart } from "../context/CartContext";
 import { useRouter } from "next/navigation";
 
-export default function MenuClient({ menu }: any) {
+import type { Menu as MenuItem } from "@/payload-types";
+
+export default function MenuClient({ menu }: { menu: MenuItem[] }) {
   const { addToCart } = useCart();
   const router = useRouter();
   return (
@@ -23,7 +25,7 @@ export default function MenuClient({ menu }: any) {
 
       <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-12">
 
-        {menu.map((item: any, index: number) => (
+        {menu.map((item: MenuItem, index: number) => (
           <motion.div
             key={item.id}
             initial={{ opacity: 0, y: 80 }}
@@ -33,10 +35,11 @@ export default function MenuClient({ menu }: any) {
             className="bg-neutral-900 rounded-3xl overflow-hidden shadow-2xl hover:-translate-y-3 transition duration-500"
           >
 
-            {item.image && (
+            {item.image && typeof item.image === "object" && (
               <img
-                src={item.image.url}
+                src={item.image.url || ""}
                 className="w-full h-72 object-cover"
+                alt={item.title}
               />
             )}
 
@@ -55,7 +58,7 @@ export default function MenuClient({ menu }: any) {
               </p>
               <button
                 onClick={() => {
-                  addToCart(item);
+                  addToCart(item as any);
                   router.push("/checkout");
                 }}
                 className="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition duration-300"
