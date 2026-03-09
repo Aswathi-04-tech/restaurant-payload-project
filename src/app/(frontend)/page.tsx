@@ -118,129 +118,135 @@ if (signatureId) {
       {/* ================= MENU ================= */}
  
 
-      {/* ================= ABOUT ================= */}
-      <AnimatedSection>
-        <AboutSection />
-      </AnimatedSection>
-      
-      {/* ================= FEATURES ================= */}
-      <FeaturesSection />
+      {/* ================= MAIN CONTENT WRAPPER ================= */}
+      <div className="relative z-30 bg-neutral-950">
+        
+        {/* ================= ABOUT ================= */}
+        <AnimatedSection>
+          <AboutSection />
+        </AnimatedSection>
+        
+        {/* ================= FEATURES ================= */}
+        <FeaturesSection />
 
-      {/* ================= MENU ================= */}
-      <MenuSection menu={menu} />
-      
-      {/* ================= GALLERY ================= */}
-      <GallerySection />
+        {/* ================= MENU ================= */}
+        <MenuSection menu={menu} />
+        
+        {/* ================= GALLERY ================= */}
+        <GallerySection />
 
-      <ParallaxImage src="/media/el.jpg" />
-  <AnimatedSection>
-  <section className="relative z-30 bg-black text-center px-6 py-32 overflow-hidden">
+        <ParallaxImage src="/media/el.jpg" />
+        
+        <AnimatedSection>
+          <section className="relative bg-black text-center px-6 py-32 overflow-hidden">
 
-    {/* Background Glow */}
-    <div className="absolute top-0 left-0 w-72 h-72 bg-red-600/20 blur-[120px] rounded-full"></div>
-    <div className="absolute bottom-0 right-0 w-72 h-72 bg-yellow-500/20 blur-[120px] rounded-full"></div>
+            {/* Background Glow */}
+            <div className="absolute top-0 left-0 w-72 h-72 bg-red-600/20 blur-[120px] rounded-full"></div>
+            <div className="absolute bottom-0 right-0 w-72 h-72 bg-yellow-500/20 blur-[120px] rounded-full"></div>
 
-    <div className="relative z-10 max-w-4xl mx-auto">
+            <div className="relative z-10 max-w-4xl mx-auto">
 
-      {/* Heading */}
-      <h2 className="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
-        Ready To Experience{" "}
-        <span className="bg-gradient-to-r from-red-500 via-yellow-400 to-red-600 bg-clip-text text-transparent">
-          Luxury Dining?
-        </span>
-      </h2>
+              {/* Heading */}
+              <h2 className="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Ready To Experience{" "}
+                <span className="bg-gradient-to-r from-red-500 via-yellow-400 to-red-600 bg-clip-text text-transparent">
+                  Luxury Dining?
+                </span>
+              </h2>
 
-      {/* Paragraph */}
-      <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
-        Reserve your table now and enjoy world-class cuisine,
-        premium ambiance, and unforgettable moments.
-      </p>
+              {/* Paragraph */}
+              <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+                Reserve your table now and enjoy world-class cuisine,
+                premium ambiance, and unforgettable moments.
+              </p>
 
-      {/* Image Reveal */}
-      <div className="relative w-full max-w-3xl mx-auto overflow-hidden rounded-2xl mb-12 group">
+              {/* Image Reveal */}
+              <div className="relative w-full max-w-3xl mx-auto overflow-hidden rounded-2xl mb-12 group">
 
-        <img
-          src="/media/sit.jpg"
-          alt="Luxury Dining"
-          className="w-full h-auto transform scale-105 group-hover:scale-100 transition duration-1000 ease-out"
-        />
+                <img
+                  src="/media/sit.jpg"
+                  alt="Luxury Dining"
+                  className="w-full h-auto transform scale-105 group-hover:scale-100 transition duration-1000 ease-out"
+                />
 
-        <div className="absolute inset-0 bg-black/40 group-hover:bg-black/0 transition duration-1000"></div>
-      </div>
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/0 transition duration-1000"></div>
+              </div>
 
-      {/* Button */}
-      <Link
-        href="/reservation"
-        className="inline-block px-12 py-4 text-lg font-semibold rounded-full 
-                   bg-gradient-to-r from-red-500 to-yellow-500
-                   hover:scale-105 hover:shadow-red-500/40
-                   transition duration-500 shadow-lg"
-      >
-        Book Your Table Now
-      </Link>
+              {/* Button */}
+              <Link
+                href="/reservation"
+                className="inline-block px-12 py-4 text-lg font-semibold rounded-full 
+                           bg-gradient-to-r from-red-500 to-yellow-500
+                           hover:scale-105 hover:shadow-red-500/40
+                           transition duration-500 shadow-lg"
+              >
+                Book Your Table Now
+              </Link>
 
-    </div>
-  </section>
-</AnimatedSection>
-
-
-      {/* ================= TESTIMONIALS ================= */}
-      <section className=" relative z-30 py-32 bg-black text-center px-6 ">
-
-        <h2 className="text-5xl font-bold mb-20">
-          Customer <span className="text-red-500">Love</span>
-        </h2>
-
-        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
-
-          {[
-            "Amazing food and ambiance!",
-            "Best restaurant experience.",
-            "Highly recommended!"
-          ].map((text, i) => (
-            <div
-              key={i}
-              className="bg-neutral-900 p-10 rounded-3xl shadow-xl hover:-translate-y-2 transition"
-            >
-              <p className="text-gray-300 mb-6">{text}</p>
-              <p className="text-red-500">⭐⭐⭐⭐⭐</p>
             </div>
-          ))}
+          </section>
+        </AnimatedSection>
 
-        </div>
 
-      </section>
-      {/* ================= MAP SECTION ================= */}
-<section className="relative z-30 bg-neutral-950 py-32 px-6">
+        {/* ================= TESTIMONIALS ================= */}
+        <section className="relative py-32 bg-black text-center px-6 ">
 
-  <div className="max-w-7xl mx-auto text-center mb-16">
-    <h2 className="text-5xl font-bold mb-6">
-      Visit <span className="text-red-500">Us</span>
-    </h2>
-    <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-      Located in the heart of the city. Experience luxury dining
-      in an elegant atmosphere.
-    </p>
-  </div>
+          <h2 className="text-5xl font-bold mb-20">
+            Customer <span className="text-red-500">Love</span>
+          </h2>
 
-  <div className="max-w-6xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+          <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
 
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019670408996!2d-122.41941508468128!3d37.77492977975962!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c5e8b7b0b%3A0x4c1b9f5f1b2b5e6!2sSan%20Francisco!5e0!3m2!1sen!2sus!4v1699999999999"
-      width="100%"
-      height="450"
-      style={{ border: 0 }}
-      allowFullScreen
-      loading="lazy"
-      referrerPolicy="no-referrer-when-downgrade"
-      className="w-full"
-    ></iframe>
+            {[
+              "Amazing food and ambiance!",
+              "Best restaurant experience.",
+              "Highly recommended!"
+            ].map((text, i) => (
+              <div
+                key={i}
+                className="bg-neutral-900 p-10 rounded-3xl shadow-xl hover:-translate-y-2 transition"
+              >
+                <p className="text-gray-300 mb-6">{text}</p>
+                <p className="text-red-500">⭐⭐⭐⭐⭐</p>
+              </div>
+            ))}
 
-  </div>
+          </div>
 
-</section>
-      <Footer/>
+        </section>
 
+        {/* ================= MAP SECTION ================= */}
+        <section className="relative bg-neutral-950 py-32 px-6">
+
+          <div className="max-w-7xl mx-auto text-center mb-16">
+            <h2 className="text-5xl font-bold mb-6">
+              Visit <span className="text-red-500">Us</span>
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+              Located in the heart of the city. Experience luxury dining
+              in an elegant atmosphere.
+            </p>
+          </div>
+
+          <div className="max-w-6xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019670408996!2d-122.41941508468128!3d37.77492977975962!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c5e8b7b0b%3A0x4c1b9f5f1b2b5e6!2sSan%20Francisco!5e0!3m2!1sen!2sus!4v1699999999999"
+              width="100%"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full"
+            ></iframe>
+
+          </div>
+
+        </section>
+
+        <Footer/>
+      </div>
     </main>
     
   );
